@@ -1,0 +1,100 @@
+/* 応援うちわのイメージ：黒地に蛍光色の太い文字 */
+:root { --ink: #101010; --panel: #1d1d1d; --line: #4a4a4a; --text: #fff; --sub: #c9c9c9; --yellow: #f4ff3a; --oshi: #ff5b8f; --edge: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.7 "BIZ UDPGothic", "Meiryo", sans-serif; }
+#app { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 20px; margin: 32px 0 10px; }
+h3 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+p { margin: 8px 0; }
+.small { font-size: 14px; color: var(--sub); }
+.hero h1 { font-size: clamp(38px, 8vw, 68px); font-weight: 900; color: var(--oshi); -webkit-text-stroke: 10px var(--edge); paint-order: stroke fill; }
+.notice { border: 2px solid var(--yellow); border-radius: 10px; padding: 10px 14px; margin: 16px 0; }
+
+button { font: inherit; font-weight: 700; color: var(--text); background: #333; border: 2px solid var(--line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #fff; }
+button.primary { background: var(--yellow); border-color: var(--yellow); color: #000; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #6fe7ff; outline-offset: 2px; }
+input, select { font: inherit; accent-color: var(--yellow); }
+select, input[type=text], input[type=url], input[type=number] { color: var(--text); background: #000; border: 2px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+input[type=number] { width: 6em; }
+input[type=range] { width: 100%; display: block; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.field { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.field input { flex: 1 1 240px; min-width: 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; }
+.check input { width: 20px; height: 20px; margin-top: 4px; flex: none; }
+.status { min-height: 1.7em; font-weight: 700; }
+.status.error { color: #ffb0c8; }
+.heard { min-height: 1.7em; color: var(--sub); }
+
+.charts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.charts li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+.playbar { display: flex; align-items: baseline; gap: 24px; margin-bottom: 10px; }
+.playbar h1 { flex: 1; font-size: 20px; }
+.tally { margin: 0; white-space: nowrap; }
+.tally strong { display: inline-block; min-width: 2.2ch; text-align: right; font-size: 30px; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.stage { aspect-ratio: 16 / 9; max-height: 48vh; width: 100%; background: #000; display: grid; place-items: center; overflow: hidden; border-radius: 10px 10px 0 0; }
+/* YouTube の決まりで、動画の枠は200px以上にする */
+.stage { min-height: 200px; }
+.stage.compact { max-height: 40vh; }
+.stage .youtube, .stage iframe, .stage video { width: 100%; height: 100%; border: 0; min-height: 0; }
+.demo-beat { font-size: 110px; font-weight: 900; line-height: 1; color: #fff; }
+.beat-stage { min-height: 70px; } .beat-stage .demo-beat { font-size: 60px; }
+.lane { display: block; width: 100%; height: 130px; border-top: 3px solid var(--yellow); }
+.meter { position: relative; flex: 1 1 160px; height: 14px; background: #333; border-radius: 7px; overflow: hidden; }
+.meter.big { height: 28px; margin: 12px 0; }
+.meter-fill { height: 100%; width: 0; background: #8a8a8a; } .meter-fill.loud { background: var(--oshi); }
+.meter-mark { position: absolute; top: 0; bottom: 0; width: 4px; background: var(--yellow); }
+
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; margin: 24px 0; }
+.fan { position: relative; padding-bottom: 80px; }
+.fan::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 26px; height: 100px; margin-left: -13px; background: #fff; border-radius: 0 0 13px 13px; }
+.fan-face { position: relative; z-index: 1; width: 300px; height: 250px; border-radius: 46% 46% 42% 42%; background: #000; border: 8px solid #fff; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: center; }
+.fan-face strong { font-size: 92px; line-height: 1.1; color: var(--oshi); -webkit-text-stroke: 10px var(--edge); paint-order: stroke fill; }
+.fan-face span { font-size: 28px; font-weight: 700; margin-left: 8px; }
+.fan-face p { width: 100%; text-align: center; margin: 0; font-size: 20px; font-weight: 700; color: var(--yellow); }
+.counts { margin: 0; min-width: 200px; }
+.counts div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 5px 0; }
+.counts dd { margin: 0; font-weight: 700; font-size: 20px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th { font-size: 14px; color: var(--sub); }
+.notes input[type=text] { width: 100%; min-width: 7em; }
+.nudge { white-space: nowrap; } .nudge button { padding: 5px 12px; } .nudge input { margin: 0 6px; }
+.clock { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5em; }
+.call { flex: 1 1 240px; padding: 14px; touch-action: none; user-select: none; } .call.held { background: var(--oshi); border-color: var(--oshi); }
+.sticky { position: sticky; bottom: 0; background: var(--ink); padding: 12px 0; margin-bottom: 0; }
+@media (max-width: 640px) { .playbar { flex-wrap: wrap; gap: 4px 20px; } .playbar h1 { flex-basis: 100%; } .notes { display: block; overflow-x: auto; } }
+
+/* 推し選び */
+.member { background: #000; border-color: var(--member); }
+.member[aria-pressed=true] { background: var(--member); color: #000; }
+.words { font-size: 15px; font-weight: 700; margin: 4px 0; }
+.charts li > div:first-child { flex: 1 1 420px; }
+
+/* 次の型の予告とカンペ */
+.cue { background: #000; padding: 8px 14px 10px; min-height: 84px; }
+.cue p { margin: 0; }
+.cue-title { font-weight: 700; color: var(--yellow); min-height: 1.7em; }
+.cue-words { font-size: 17px; font-weight: 700; line-height: 1.6; }
+.cue-words span { display: inline-block; margin-right: 12px; color: #fff; }
+.cue.waiting .cue-words span { color: #bdbdbd; }
+.cue-words .now { background: var(--oshi); color: #000; padding: 0 6px; border-radius: 6px; }
+.cue-words .good, .cue-words .ok { color: var(--yellow); }
+.cue-words .miss { color: #8d8d8d; text-decoration: line-through; }
+
+/* このゲームについて */
+.about { margin-top: 48px; border-top: 1px solid var(--line); }
+.about ul { margin: 8px 0; padding-left: 1.4em; }
+.about a { color: #6fe7ff; overflow-wrap: anywhere; }
+
+/* 型ごとの成績 */
+.num { white-space: nowrap; }
+.bar { min-width: 90px; height: 12px; border-radius: 6px; background: #333; overflow: hidden; }
+.bar div { height: 100%; background: var(--yellow); }
+.weak td { font-weight: 700; color: var(--yellow); }
