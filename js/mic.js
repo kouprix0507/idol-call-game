@@ -35,7 +35,7 @@ export function micErrorMessage(e) {
     return 'マイクが見つかりません。マイクかマイクつきイヤホンをつないで、もう一度試してください。';
   if (e?.name === 'NotReadableError')
     return 'マイクを使えません。Zoom や Discord など、マイクを使っているアプリを閉じて、もう一度試してください。';
-  return 'マイクを開けませんでした。Chrome で start.bat から開き直して、もう一度試してください。';
+  return 'マイクを開けませんでした。Chrome でページを開き直して、もう一度試してください。';
 }
 
 export async function openMic({ onLost } = {}) {
